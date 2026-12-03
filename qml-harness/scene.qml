@@ -115,8 +115,11 @@ ShellRoot {
       if (widgetErr) console.log("  " + widgetErr)
 
       harness.check("a row per merchant", drops.length === 4)
-      harness.check("the placeholder plus the fixed 20 categories",
-        drops.length > 0 && drops[0].options.length === 21)
+      var opts = drops.length > 0 ? drops[0].options : []
+      var labels = []
+      for (var i = 0; i < opts.length; i++) labels.push(opts[i].label)
+      harness.check("the placeholder plus all 21 categories, including Tuition",
+        opts.length === 22 && labels.indexOf("Tuition") >= 0)
     } else if (harness.step === 2) {
       drops[1].open()
     } else if (harness.step === 3) {

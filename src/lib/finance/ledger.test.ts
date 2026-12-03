@@ -73,6 +73,15 @@ test("assignCategory: a default still resolves with no accountKind or amount", (
   assert.equal(assignCategory("NETFLIX.COM", defaults()), "subscriptions");
 });
 
+test("assignCategory: a description with tuition files as tuition", () => {
+  assert.equal(assignCategory("CAMPUS TUITION OFFICE", defaults()), "tuition");
+  assert.equal(
+    assignCategory("NORTHBRIDGE SCHOOL STORE 4410", defaults()),
+    null,
+    "a school name without the word tuition stays unmatched",
+  );
+});
+
 test("assignCategory: the longest matching identifier wins", () => {
   // Both "safeway" (groceries) and "safeway fuel" (transport) ship as defaults.
   assert.equal(

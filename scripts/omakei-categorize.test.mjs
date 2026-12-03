@@ -192,6 +192,13 @@ test("--json without --list is refused rather than ignored", async () => {
   await unchanged(ledgerDir, before);
 });
 
+test("tuition is accepted as a category id", async () => {
+  const { home } = await attachedLedger(TX);
+  const { status, stdout } = cli(["--dry-run", "zorp campus bill", "tuition"], home);
+  assert.equal(status, 0);
+  assert.match(stdout, /Rule "zorp campus bill" → tuition/);
+});
+
 test("an unknown category id fails and writes nothing", async () => {
   const { home, ledgerDir } = await attachedLedger(TX);
   const before = await readLedgerDb(ledgerDir);

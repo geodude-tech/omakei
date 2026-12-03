@@ -142,6 +142,7 @@ vanishing (rule 3). The same names, for reading without the database:
 | `health` | Health | living |
 | `childcare` | Child care | living |
 | `pets` | Pets | living |
+| `tuition` | Tuition | living |
 | `dining` | Dining | lifestyle |
 | `coffee` | Coffee | lifestyle |
 | `shopping` | Shopping | lifestyle |

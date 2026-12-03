@@ -41,6 +41,19 @@ test("categoryTotals sums spend per category, largest first", () => {
   ]);
 });
 
+test("categoryTotals reports tuition spend as Tuition", () => {
+  const rows = [
+    tx({
+      id: "1",
+      date: "2026-03-08",
+      description: "CAMPUS TUITION OFFICE",
+      amount: -2000,
+      categoryId: "tuition",
+    }),
+  ];
+  assert.deepEqual(categoryTotals(rows), [{ id: "tuition", name: "Tuition", total: 2000 }]);
+});
+
 test("categoryTotals ignores income and files uncategorized spend under Other", () => {
   const rows = [
     tx({ id: "1", date: "2026-03-01", description: "Payroll", amount: 3000, categoryId: "income" }),
