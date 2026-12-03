@@ -9,6 +9,7 @@ var CATEGORY_NAMES = {
   health: "Health",
   childcare: "Child care",
   pets: "Pets",
+  tuition: "Tuition",
   dining: "Dining",
   coffee: "Coffee",
   shopping: "Shopping",

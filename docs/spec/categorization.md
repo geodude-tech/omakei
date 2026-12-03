@@ -26,8 +26,7 @@ What this is **not**: no ML, no model call, no classifier training, no
 per-transaction tags beyond the one category. The one per-transaction state is
 a pin (`pinnedCategoryId`): a category chosen by hand for a single row, used for
 checks, whose bare `CHECK` line no rule may match (`ruleApplies` in
-`fingerprint.ts`). The taxonomy is fixed — 20
-categories, 4 groups — and this spec keeps it fixed.
+`fingerprint.ts`). The taxonomy is fixed at 21 categories, in 4 groups, and this spec keeps it fixed. See [tuition-category.md](tuition-category.md) for the Tuition addition.
 
 **Relationship to `statement-import.md`:** that spec owns the parse → row → dedupe
 pipeline and the internal-transfer *pairing*. This spec owns what category a row
@@ -95,7 +94,7 @@ Build:          npm run build            # rebuild + commit dist/ when src/ chan
 ## Project Structure
 
 ```
-src/lib/finance/categories.ts   → CATEGORIES (the fixed 20), DEFAULT_PATTERNS, defaultRules(), categoryName()
+src/lib/finance/categories.ts   → CATEGORIES (the fixed 21), DEFAULT_PATTERNS, defaultRules(), categoryName()
 src/lib/finance/fingerprint.ts  → ruleMatches(), identifierLength(), extractMerchant() — the matcher
 src/lib/finance/ledger.ts       → assignCategory(), bestMatchingRule(), upsertRule(), makeUserRule(), refreshCategories()
 src/lib/finance/transfers.ts    → structural transfer / mortgage categories + opposite-leg pairing (see statement-import.md)
